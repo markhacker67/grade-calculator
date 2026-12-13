@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Grade Calculator</title>
+</head>
+<body>
+  <h1>Grade calculator</h1>
+  <p>Enter a grade (0 to 100) and a weight (%) for each subject.</p>
+
+  <table>
+    <tr><th>Subject</th><th>Grade</th><th>Weight %</th></tr>
+    <tr><td><input placeholder="Maths"></td><td><input type="number" min="0" max="100" class="grade"></td><td><input type="number" min="0" class="weight"></td></tr>
+    <tr><td><input placeholder="English"></td><td><input type="number" min="0" max="100" class="grade"></td><td><input type="number" min="0" class="weight"></td></tr>
+    <tr><td><input placeholder="Science"></td><td><input type="number" min="0" max="100" class="grade"></td><td><input type="number" min="0" class="weight"></td></tr>
+    <tr><td><input placeholder="Subject 4"></td><td><input type="number" min="0" max="100" class="grade"></td><td><input type="number" min="0" class="weight"></td></tr>
+  </table>
+
+  <p>Weighted average: <strong id="avg">-</strong></p>
+
+  <script>
+    const grades = document.querySelectorAll('.grade');
+    const weights = document.querySelectorAll('.weight');
+    const avgEl = document.getElementById('avg');
+
+    function calculate() {
+      let sum = 0;
+      let totalWeight = 0;
+      for (let i = 0; i < grades.length; i++) {
+        const g = parseFloat(grades[i].value);
+        const w = parseFloat(weights[i].value);
+        if (!isNaN(g) && !isNaN(w)) {
+          sum += g * w;
+          totalWeight += w;
+        }
+      }
+      avgEl.textContent = totalWeight > 0 ? (sum / totalWeight).toFixed(1) : '-';
+    }
+
+    document.querySelectorAll('input').forEach(function (input) {
+      input.addEventListener('input', calculate);
+    });
+  </script>
+</body>
+</html>
